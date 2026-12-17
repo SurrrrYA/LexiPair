@@ -20,11 +20,11 @@ export function useBookmarks() {
 export function Header({active="catalog"}:{active?:string}) {
   const [dark,setDark] = useState(false);
   useEffect(() => { setDark(document.documentElement.dataset.theme === "dark"); },[]);
-  function theme() { const next = !dark; setDark(next); document.documentElement.dataset.theme = next ? "dark":"light"; try {localStorage.setItem("lexipair-theme",next?"dark":"light");} catch {} }
+  function theme(next:boolean) { setDark(next); document.documentElement.dataset.theme = next ? "dark":"light"; try {localStorage.setItem("lexipair-theme",next?"dark":"light");} catch {} }
   return <header className="header"><div className="header-inner">
     <Link href="/" className="brand" aria-label="LexiPair beranda"><span className="brand-icon">l<span>p</span></span>Lexi<span>Pair</span><span className="beta">BETA</span></Link>
     <nav aria-label="Navigasi utama"><a href="/" className={active==="catalog"?"active":""}>Eksplorasi</a><a href="/?view=saved" className={active==="saved"?"active":""}>Koleksi saya</a><a href="/#tentang">Tentang</a></nav>
-    <div className="header-actions"><button className="icon-button" onClick={theme} aria-label={dark?"Aktifkan tema terang":"Aktifkan tema gelap"}>{dark?<Sun size={18}/>:<Moon size={18}/>}</button><a className="github-link" href="https://github.com/SurrrrYA/LexiPair" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a></div>
+    <div className="header-actions"><div className="theme-switch" role="group" aria-label="Tema tampilan"><button onClick={()=>theme(false)} aria-label="Aktifkan tema terang" aria-pressed={!dark}><Sun size={16}/><span>Light</span></button><button onClick={()=>theme(true)} aria-label="Aktifkan tema gelap" aria-pressed={dark}><Moon size={16}/><span>Dark</span></button></div><a className="github-link" href="https://github.com/SurrrrYA/LexiPair" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a></div>
   </div></header>;
 }
 export function Footer() { return <footer id="tentang"><div><Link href="/" className="footer-brand">Lexi<span>Pair</span><span className="footer-dot">✳</span></Link><p>Istilah teknis, tanpa bikin pusing.<br/>Dibuat untuk kamu yang selalu ingin tahu.</p></div><div className="footer-right"><p>50 pasangan. 7 kategori. Banyak momen “oh, begitu!”</p><span>Belajar sedikit, paham lebih banyak. © {new Date().getFullYear()} LexiPair</span></div></footer>; }

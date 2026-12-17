@@ -8,7 +8,7 @@ export const categories = [
   { id: "pattern", name: "Relasi & Pola Umum", short: "Patterns", description: "Pola pengelompokan, penyaringan, dan hubungan data.", icon: "⊞", color: "teal" },
 ] as const;
 export type CategoryID = typeof categories[number]["id"];
-export type DemoType = "fade" | "slide" | "scale" | "ease" | "layout" | "sort" | "expand" | "toggle" | "queue";
+export type DemoType = "fade" | "slide" | "scale" | "ease" | "layout" | "sort" | "expand" | "toggle" | "queue" | "rate" | "crypto";
 export type Pair = {
   slug: string; a: string; b: string; category: CategoryID; defA: string; defB: string;
   useA: string; useB: string; codeA: string; codeB: string; tags: string[]; discipline: string[];
@@ -79,6 +79,6 @@ const sources: Record<CategoryID, string> = {
 };
 export const pairs: Pair[] = rows.map(([category,a,b,defA,defB,useA,useB,codeA,codeB,tags,demo]) => ({
   slug: `${a}-vs-${b}`.toLowerCase().replace(/\s+/g,"-"), a,b,category,defA,defB,useA,useB,codeA,codeB,
-  tags: tags.split(","), demo, source: sources[category],
+  tags: tags.split(","), demo: a === "Debounce" ? "rate" : a === "Encrypt" ? "crypto" : demo, source: sources[category],
   discipline: category === "game" ? ["Game"] : ["motion","layout","state"].includes(category) ? ["Design","Frontend"] : ["Frontend","Backend"],
 }));
