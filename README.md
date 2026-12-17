@@ -138,9 +138,3 @@ Data hanya tersedia pada browser/perangkat yang sama. Menghapus data situs akan 
 ## Deployment
 
 Impor repository ini ke Vercel, gunakan preset **Next.js**, lalu deploy. Tidak memerlukan environment variable. Untuk hosting Node.js, jalankan `npm run build` diikuti `npm start`; port bawaan 3000.
-
-## Ruang lingkup
-
-Mengacu pada `prd_sistem_basis_pengetahuan_istilah_teknis_ui.md`, dengan penyesuaian: frontend tanpa login dan Supabase. CMS admin, sinkronisasi akun, dan formulir kontribusi tidak disertakan sesuai fokus aplikasi referensi. Konten dikelola lewat repository.
-
-Repository: https://github.com/SurrrrYA/LexiPair
