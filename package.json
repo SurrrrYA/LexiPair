@@ -2,7 +2,7 @@
   "name": "lexipair",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "typecheck": "tsc --noEmit", "test:smoke": "node scripts/smoke.cjs", "test:learning": "node scripts/learning.cjs", "test:demos": "node scripts/demos.cjs", "test:expanded": "node scripts/expanded-demos.cjs", "test:persistence": "node scripts/persistence.cjs", "test:all": "node scripts/smoke.cjs && node scripts/learning.cjs && node scripts/demos.cjs && node scripts/expanded-demos.cjs && node scripts/persistence.cjs" },
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "typecheck": "tsc --noEmit", "test:smoke": "node scripts/smoke.cjs", "test:learning": "node scripts/learning.cjs", "test:demos": "node scripts/demos.cjs", "test:expanded": "node scripts/expanded-demos.cjs", "test:catalog-extra": "node scripts/catalog-extra.cjs", "test:persistence": "node scripts/persistence.cjs", "test:all": "node scripts/smoke.cjs && node scripts/learning.cjs && node scripts/demos.cjs && node scripts/expanded-demos.cjs && node scripts/catalog-extra.cjs && node scripts/persistence.cjs" },
   "dependencies": { "next": "^15.5.12", "react": "^19.0.0", "react-dom": "^19.0.0", "fuse.js": "^7.1.0", "lucide-react": "^0.468.0" },
   "devDependencies": { "typescript": "^5.7.2", "@types/node": "^22.10.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "playwright": "^1.61.0" },
   "overrides": { "postcss": "^8.5.35" }

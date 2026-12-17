@@ -8,13 +8,13 @@ Frontend tanpa login, database, API key, atau konfigurasi layanan eksternal. Kon
 
 ## Fitur
 
-- **89 pasangan istilah, 8 kategori** dengan tampilan grid/list.
+- **131 pasangan istilah, 8 kategori** dengan tampilan grid/list.
 - **Pencarian fuzzy** nama, sinonim/tag, dan definisi Indonesia; pintasan `Ctrl/Cmd + K`.
 - Filter kategori, disiplin (Design/Frontend/Backend/Game), serta ketersediaan demo.
 - Halaman unik `/terms/[slug]` dengan metadata dan OpenGraph.
-- **89 contoh kasus lengkap:** ringkasan “Bedanya apa?”, skenario bersama, input, proses A/B, hasil A/B, penjelasan kode, dan catatan kesalahan umum yang spesifik per pasangan.
+- **131 contoh kasus lengkap:** ringkasan “Bedanya apa?”, skenario bersama, input, proses A/B, hasil A/B, penjelasan kode, dan catatan kesalahan umum yang spesifik per pasangan.
 - **Diagram bertahap untuk seluruh pasangan:** pilih kondisi awal, proses, atau hasil; tombol coba/reset memudahkan perbandingan. Diagram adalah ilustrasi penjelasan, bukan eksekusi kode backend/engine.
-- **Playground untuk seluruh 89 pasangan:** setiap istilah punya demo yang bisa dicoba, dengan pilihan sisi A/B, kontrol, hasil yang terlihat, dan tombol reset.
+- **Playground untuk seluruh 131 pasangan:** setiap istilah punya demo yang bisa dicoba, dengan pilihan sisi A/B, kontrol, hasil yang terlihat, dan tombol reset.
   - **Animasi & Efek:** fade in/out, slide in/out, scale up/down, easing, rotasi, Bounce/Spring, Tween/Keyframe, serta Transition/Animation, Duration/Delay, Normal/Alternate, Cubic Bezier/Steps, Transform/Top-Left, Opacity/Visibility, Blur/Backdrop Blur, Crossfade/Morph, Ripple/Pulse, Stagger/Simultaneous, Determinate/Indeterminate Progress, Fill Forwards/Backwards, Load Animation/Scroll Reveal, Parallax/Static, dan Shake/Bounce.
   - **Komponen UI & Dropdown:** Select/Combobox dengan filter ketik, Dropdown Menu/Select, Popover/Tooltip, Accordion/Tabs, Modal/Drawer, Toast/Banner, Single/Multi Select, Context Menu/Dropdown Menu, Checkbox/Toggle Switch, dan Pagination/Infinite Scroll.
   - **Layout:** slider Padding vs Margin, bingkai gambar Fit (contain) vs Fill (cover), posisi Absolute vs Relative, Flex vs Grid dengan pengatur lebar/jumlah kartu, Fixed vs Sticky dengan scroll pratinjau, serta Width vs Max Width.
@@ -22,7 +22,8 @@ Frontend tanpa login, database, API key, atau konfigurasi layanan eksternal. Kon
   - **Pemrograman & fungsi:** FIFO/LIFO, Sync/Async, Debounce/Throttle, Mutable/Immutable, Shallow/Deep Copy, Client/Server, Push/Pop, Map/Filter, Soft/Hard Delete, ditambah map/forEach, slice/splice, find/filter, some/every, useEffect/useLayoutEffect, useMemo/useCallback, let/const, `==`/`===`, requestAnimationFrame/setInterval, Hashing/Encryption, localStorage/sessionStorage, dan SSR/CSR.
   - **Jaringan & keamanan:** Encrypt/Decrypt AES-GCM nyata di browser, Upload/Download, Request/Response HTTP, Authentication/Authorization, Encode/Decode URL, Online/Offline, 401/403, serta PUT/PATCH.
   - **Game Dev & fisika:** Spawn/Despawn entitas, Hitbox/Hurtbox, Static/Dynamic, Local/World Space, Collision/Trigger, dan Velocity/Acceleration dengan slider waktu.
-  - **Relasi & pola:** Include/Exclude, Union/Intersection, Parent/Child, One to Many/Many to Many, Whitelist/Blacklist, dan Public/Private.
+  - **Relasi & pola:** Include/Exclude, Union/Intersection, Parent/Child, One to Many/Many to Many, Whitelist/Blacklist, Public/Private, Composition/Inheritance, Eager/Lazy, Idempotent/Non-idempotent, SQL/NoSQL, INNER JOIN/LEFT JOIN, Primary Key/Foreign Key, dan Normalization/Denormalization.
+  - **Batch lanjutan:** Display None/Visibility Hidden, Content Box/Border Box, Gap/Margin, Rem/Em, Border/Outline, Overflow Hidden/Auto, Active/Selected, Loading/Disabled, Empty State/Skeleton, Error/Warning, Focus/Focus-Visible, null/undefined, Promise.all/Promise.allSettled, useState/useReducer, useRef/useState, Props/State, any/unknown, flatMap/map, type/interface, try/catch/Error Boundary, Cookies/localStorage, JWT/Session, Symmetric/Asymmetric Encryption, CSRF/XSS, GET/POST, TCP/UDP, CORS/CSP, Update/FixedUpdate, Rigidbody/Transform, Kinematic/Dynamic, Raycast/Collider, Perspective/Orthographic, Delta Time/Frame Rate, Radio/Segmented Control, dan Dialog/Alert Dialog.
 - **Ingat tampilan terakhir:** pencarian, kategori, disiplin, filter demo, urutan, tampilan grid/list, status koleksi, dan parameter URL katalog dipulihkan setelah refresh atau kembali. Posisi scroll disimpan per halaman; preferensi mode fokus, ukuran teks, dan format penamaan juga dipulihkan. Tersedia tautan **“Lanjutkan terakhir dibaca”** untuk membuka istilah terakhir.
 - **Debounce/Throttle:** kedua pendekatan menerima event klik yang sama. Timer browser nyata, simulasi 4 klik, dan log eksekusi. Reset membatalkan timer yang tertunda.
 - **Encrypt/Decrypt:** demo AES-GCM memakai Web Crypto dengan kunci dan IV acak, input pesan, ciphertext hex, dan hasil dekripsi. Berjalan lokal melalui HTTPS/localhost; tidak mengirim pesan ke server.
@@ -63,18 +64,21 @@ npm run test:smoke
 npm run test:learning
 npm run test:demos
 npm run test:expanded
+npm run test:catalog-extra
 npm run test:persistence
 ```
 
-Smoke test memeriksa 89 halaman detail, metadata, pencarian typo, filter, bookmark dan tema persisten, ekspor JSON, demo, 404, tampilan 375/768/1280px, serta reduced motion. Gunakan `BASE_URL` untuk menguji alamat server lain.
+Smoke test memeriksa 131 halaman detail, metadata, pencarian typo, filter, bookmark dan tema persisten, ekspor JSON, demo, 404, tampilan 375/768/1280px, serta reduced motion. Gunakan `BASE_URL` untuk menguji alamat server lain.
 
-Learning test memeriksa seluruh 89 diagram contoh beserta hasil dan tautan terkait, light sebagai default, tema persisten, mode fokus/Esc, pembesaran teks, slider padding/margin, debounce/throttle menggunakan jam browser terkontrol, enkripsi/dekripsi pesan Unicode, reset, dan overflow kedua tema di tiga ukuran layar.
+Learning test memeriksa seluruh 131 diagram contoh beserta hasil dan tautan terkait, light sebagai default, tema persisten, mode fokus/Esc, pembesaran teks, slider padding/margin, debounce/throttle menggunakan jam browser terkontrol, enkripsi/dekripsi pesan Unicode, reset, dan overflow kedua tema di tiga ukuran layar.
 
 Demos test menjalankan perilaku khas 50 playground inti: animasi Bounce/Spring, Tween/Keyframe, rotasi, Fit/Fill, Flex/Grid, Fixed/Sticky, slider ukuran, lifecycle, hover/focus, loading state, tema, timer async/online, salinan objek, stack, filter/map, delete, transfer, HTTP, auth, encode, game arena, himpunan, relasi, akses, dan enkapsulasi.
 
 Expanded test memverifikasi 39 playground baru: Transition/Animation, Duration/Delay, Alternate, Bezier/Steps, performa Transform, Opacity/Visibility, Blur/Backdrop, Crossfade/Morph, Ripple/Pulse, Stagger, Progress, Fill Mode, Scroll Reveal, Parallax, Shake/Bounce, Select/Combobox, Dropdown Menu/Select, Popover/Tooltip, Accordion/Tabs, Modal/Drawer, Toast/Banner, Single/Multi Select, Context Menu, Checkbox/Switch, Pagination/Infinite Scroll, map/forEach, slice/splice, find/filter, some/every, useEffect/useLayoutEffect, useMemo/useCallback, let/const, `==`/`===`, rAF/setInterval, Hashing/Encryption, Web Storage, SSR/CSR, 401/403, dan PUT/PATCH.
 
-Persistence test mengubah semua kontrol katalog lalu memeriksa pemulihan filter, pencarian, urutan, list view, URL, dan posisi scroll setelah refresh; membuka detail untuk memeriksa pemulihan mode fokus, teks besar, format penamaan, dan scroll; lalu kembali ke katalog untuk memeriksa state, scroll, tautan terakhir dibaca, dan navigasi koleksi. `npm run test:all` menjalankan kelimanya berurutan bila server sudah aktif.
+Persistence test mengubah semua kontrol katalog lalu memeriksa pemulihan filter, pencarian, urutan, list view, URL, dan posisi scroll setelah refresh; membuka detail untuk memeriksa pemulihan mode fokus, teks besar, format penamaan, dan scroll; lalu kembali ke katalog untuk memeriksa state, scroll, tautan terakhir dibaca, dan navigasi koleksi. `npm run test:all` menjalankan keenamnya berurutan bila server sudah aktif.
+
+Catalog-extra test memverifikasi 42 pasangan batch lanjutan: setiap halaman punya playground, sisi A dan B dapat dipilih, tombol aksi demo mengubah status penjelasan pada kedua sisi, dan tidak ada error browser.
 
 ## Teknologi
 
@@ -91,6 +95,7 @@ src/
     clarity.css          Palet light/dark, keterbacaan, dan komponen pembelajaran
     labs.css             Gaya playground inti, animasi, arena game, dan mobile
     expanded.css         Gaya playground tambahan: efek, komponen UI, fungsi, game
+    extra.css            Gaya playground batch lanjutan (layout, state, code, dsb.)
     layout.tsx           Metadata umum, inisialisasi tema, impor CSS
     page.tsx             Katalog
     not-found.tsx        Halaman 404
@@ -111,13 +116,14 @@ src/
     effect-labs.tsx      15 demo efek: Transition sampai Shake/Bounce
     component-labs.tsx   10 demo komponen: Select/Combobox, Modal/Drawer, dll.
     function-labs.tsx    12 demo fungsi + 2 demo jaringan (401/403, PUT/PATCH)
+    extra-labs.tsx       Playground 42 pasangan batch lanjutan per kelompok
     example-walkthrough.tsx Diagram input → proses → hasil A/B
     shared.tsx           Navigasi, bookmark, copy, download
-  lib/data.ts            Dataset 89 istilah, 8 kategori, dan mapping demo
-  lib/lessons.ts         89 kasus, hasil, penjelasan kode, kesalahan umum, dan relasi
+  lib/data.ts            Dataset 131 istilah, 8 kategori, dan mapping demo
+  lib/lessons.ts         131 kasus, hasil, penjelasan kode, kesalahan umum, dan relasi
   lib/client-storage.ts  Helper localStorage dan memori posisi scroll
 scripts/
-  smoke.cjs, learning.cjs, demos.cjs, expanded-demos.cjs, persistence.cjs  Uji browser Playwright
+  smoke.cjs, learning.cjs, demos.cjs, expanded-demos.cjs, catalog-extra.cjs, persistence.cjs  Uji browser Playwright
 ```
 
 ## Menambah konten

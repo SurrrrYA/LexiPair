@@ -25,6 +25,7 @@ import {
   MemoCallbackLab, PutPatchLab, RafIntervalLab, SliceSpliceLab, SomeEveryLab, SsrCsrLab,
   Status401403Lab, StorageLab,
 } from "./function-labs";
+import { CodeExtraLab, ComponentsExtraLab, GameExtraLab, LayoutExtraLab, NetworkExtraLab, PatternExtraLab, StateExtraLab } from "./extra-labs";
 
 const instructions: Record<string, string> = {
   fade: "Pilih sisi A atau B, lalu klik Putar. Amati perubahan transparansi tanpa perubahan posisi.",
@@ -99,6 +100,9 @@ const labs: Record<DemoType, ComponentType<{ pair: Pair }>> = {
   "some-every": SomeEveryLab, "effect-order": EffectOrderLab, "memo-callback": MemoCallbackLab,
   "let-const": LetConstLab, equality: EqualityLab, "raf-interval": RafIntervalLab, "hash-encrypt": HashEncryptLab,
   storage: StorageLab, "ssr-csr": SsrCsrLab, "status-401-403": Status401403Lab, "put-patch": PutPatchLab,
+  "layout-extra": LayoutExtraLab, "state-extra": StateExtraLab, "code-extra": CodeExtraLab,
+  "network-extra": NetworkExtraLab, "game-extra": GameExtraLab, "pattern-extra": PatternExtraLab,
+  "components-extra": ComponentsExtraLab,
 };
 
 export function Playground({ pair }: { pair: Pair }) {
