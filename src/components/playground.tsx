@@ -11,6 +11,20 @@ import { ClientServerLab, CopyLab, DeleteLab, MutableImmutableLab, StackLab, Syn
 import { AuthLab, EncodeLab, HttpLab, OnlineLab, TransferLab } from "./network-labs";
 import { CollisionTriggerLab, HitboxHurtboxLab, KinematicsLab, LocalWorldLab, SpawnDespawnLab, StaticDynamicLab } from "./game-labs";
 import { AccessLab, IncludeExcludeLab, ParentChildLab, RelationLab, UnionIntersectionLab, VisibilityLab } from "./pattern-labs";
+import {
+  AlternateLab, BezierStepsLab, BlurBackdropLab, CrossfadeMorphLab, DurationDelayLab, FillModeLab,
+  LoadRevealLab, OpacityVisibilityLab, ParallaxLab, ProgressLab, RipplePulseLab, ShakeBounceFeedbackLab,
+  StaggerSimultaneousLab, TransformPerformanceLab, TransitionLab,
+} from "./effect-labs";
+import {
+  AccordionTabsLab, CheckboxToggleLab, ContextMenuLab, DropdownMenuSelectLab, ModalDrawerLab,
+  PaginationInfiniteLab, PopoverTooltipLab, SelectComboboxLab, SingleMultiSelectLab, ToastBannerLab,
+} from "./component-labs";
+import {
+  EffectOrderLab, EqualityLab, FindFilterLab, HashEncryptLab, LetConstLab, MapForEachLab,
+  MemoCallbackLab, PutPatchLab, RafIntervalLab, SliceSpliceLab, SomeEveryLab, SsrCsrLab,
+  Status401403Lab, StorageLab,
+} from "./function-labs";
 
 const instructions: Record<string, string> = {
   fade: "Pilih sisi A atau B, lalu klik Putar. Amati perubahan transparansi tanpa perubahan posisi.",
@@ -73,6 +87,18 @@ const labs: Record<DemoType, ComponentType<{ pair: Pair }>> = {
   collision: CollisionTriggerLab, kinematics: KinematicsLab,
   filters: IncludeExcludeLab, sets: UnionIntersectionLab, dom: ParentChildLab, relation: RelationLab,
   access: AccessLab, visibility: VisibilityLab,
+  transition: TransitionLab, duration: DurationDelayLab, alternate: AlternateLab, bezier: BezierStepsLab,
+  "transform-perf": TransformPerformanceLab, opacity: OpacityVisibilityLab, blur: BlurBackdropLab,
+  morph: CrossfadeMorphLab, ripple: RipplePulseLab, stagger: StaggerSimultaneousLab, progress: ProgressLab,
+  fillmode: FillModeLab, reveal: LoadRevealLab, parallax: ParallaxLab, "fb-bounce": ShakeBounceFeedbackLab,
+  "select-combobox": SelectComboboxLab, "menu-select": DropdownMenuSelectLab,
+  "popover-tooltip": PopoverTooltipLab, "accordion-tabs": AccordionTabsLab, "modal-drawer": ModalDrawerLab,
+  "toast-banner": ToastBannerLab, "single-multi": SingleMultiSelectLab, "context-menu": ContextMenuLab,
+  "checkbox-switch": CheckboxToggleLab, "pagination-scroll": PaginationInfiniteLab,
+  "map-foreach": MapForEachLab, "slice-splice": SliceSpliceLab, "find-filter": FindFilterLab,
+  "some-every": SomeEveryLab, "effect-order": EffectOrderLab, "memo-callback": MemoCallbackLab,
+  "let-const": LetConstLab, equality: EqualityLab, "raf-interval": RafIntervalLab, "hash-encrypt": HashEncryptLab,
+  storage: StorageLab, "ssr-csr": SsrCsrLab, "status-401-403": Status401403Lab, "put-patch": PutPatchLab,
 };
 
 export function Playground({ pair }: { pair: Pair }) {

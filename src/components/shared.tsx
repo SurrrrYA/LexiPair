@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Bookmark, Check, Moon, Sun } from "lucide-react";
-import { pairs, type Pair } from "@/lib/data";
+import { categories, pairs, type Pair } from "@/lib/data";
 export function useBookmarks() {
   const [saved, setSaved] = useState<string[]>([]);
   useEffect(() => {
@@ -33,7 +33,7 @@ export function Header({active="catalog"}:{active?:string}) {
     <div className="header-actions"><div className="theme-switch" role="group" aria-label="Tema tampilan"><button onClick={()=>theme(false)} aria-label="Aktifkan tema terang" aria-pressed={!dark}><Sun size={16}/><span>Light</span></button><button onClick={()=>theme(true)} aria-label="Aktifkan tema gelap" aria-pressed={dark}><Moon size={16}/><span>Dark</span></button></div><a className="github-link" href="https://github.com/SurrrrYA/LexiPair" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a></div>
   </div></header>;
 }
-export function Footer() { return <footer id="tentang"><div><Link href="/" className="footer-brand">Lexi<span>Pair</span><span className="footer-dot">✳</span></Link><p>Istilah teknis, tanpa bikin pusing.<br/>Dibuat untuk kamu yang selalu ingin tahu.</p></div><div className="footer-right"><p>50 pasangan. 7 kategori. Banyak momen “oh, begitu!”</p><span>Belajar sedikit, paham lebih banyak. © {new Date().getFullYear()} LexiPair</span></div></footer>; }
+export function Footer() { return <footer id="tentang"><div><Link href="/" className="footer-brand">Lexi<span>Pair</span><span className="footer-dot">✳</span></Link><p>Istilah teknis, tanpa bikin pusing.<br/>Dibuat untuk kamu yang selalu ingin tahu.</p></div><div className="footer-right"><p>{pairs.length} pasangan. {categories.length} kategori. Banyak momen “oh, begitu!”</p><span>Belajar sedikit, paham lebih banyak. © {new Date().getFullYear()} LexiPair</span></div></footer>; }
 export function SaveButton({pair,saved,toggle,full=false}:{pair:Pair;saved:string[];toggle:(slug:string)=>void;full?:boolean}) {
   const on = saved.includes(pair.slug);
   return <button className={`${full?"secondary-button":"save-button"} ${on?"is-saved":""}`} onClick={()=>toggle(pair.slug)} aria-label={`${on?"Hapus bookmark":"Simpan"} ${pair.a} vs ${pair.b}`} aria-pressed={on}><Bookmark size={17} fill={on?"currentColor":"none"}/>{full && (on?"Tersimpan":"Simpan istilah")}</button>;

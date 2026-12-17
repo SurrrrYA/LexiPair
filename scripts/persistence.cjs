@@ -12,7 +12,7 @@ const base = process.env.BASE_URL || "http://localhost:3000";
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
 
     await page.goto(base);
-    assert.equal(await page.locator(".term-card").count(), 50);
+    assert.equal(await page.locator(".term-card").count(), 89);
     assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
 
     // Change every catalog control.
