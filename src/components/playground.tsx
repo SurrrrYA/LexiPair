@@ -26,6 +26,7 @@ import {
   Status401403Lab, StorageLab,
 } from "./function-labs";
 import { CodeExtraLab, ComponentsExtraLab, GameExtraLab, LayoutExtraLab, NetworkExtraLab, PatternExtraLab, StateExtraLab } from "./extra-labs";
+import { ConceptQuizLab } from "./learning-widgets";
 
 const instructions: Record<string, string> = {
   fade: "Pilih sisi A atau B, lalu klik Putar. Amati perubahan transparansi tanpa perubahan posisi.",
@@ -102,7 +103,7 @@ const labs: Record<DemoType, ComponentType<{ pair: Pair }>> = {
   storage: StorageLab, "ssr-csr": SsrCsrLab, "status-401-403": Status401403Lab, "put-patch": PutPatchLab,
   "layout-extra": LayoutExtraLab, "state-extra": StateExtraLab, "code-extra": CodeExtraLab,
   "network-extra": NetworkExtraLab, "game-extra": GameExtraLab, "pattern-extra": PatternExtraLab,
-  "components-extra": ComponentsExtraLab,
+  "components-extra": ComponentsExtraLab, "concept-quiz": ConceptQuizLab,
 };
 
 export function Playground({ pair }: { pair: Pair }) {

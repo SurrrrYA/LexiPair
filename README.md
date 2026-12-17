@@ -8,13 +8,13 @@ Frontend tanpa login, database, API key, atau konfigurasi layanan eksternal. Kon
 
 ## Fitur
 
-- **131 pasangan istilah, 8 kategori** dengan tampilan grid/list.
+- **203 pasangan istilah, 16 kategori** dengan tampilan grid/list.
 - **Pencarian fuzzy** nama, sinonim/tag, dan definisi Indonesia; pintasan `Ctrl/Cmd + K`.
 - Filter kategori, disiplin (Design/Frontend/Backend/Game), serta ketersediaan demo.
 - Halaman unik `/terms/[slug]` dengan metadata dan OpenGraph.
-- **131 contoh kasus lengkap:** ringkasan “Bedanya apa?”, skenario bersama, input, proses A/B, hasil A/B, penjelasan kode, dan catatan kesalahan umum yang spesifik per pasangan.
+- **203 contoh kasus lengkap:** ringkasan “Bedanya apa?”, skenario bersama, input, proses A/B, hasil A/B, penjelasan kode, dan catatan kesalahan umum yang spesifik per pasangan.
 - **Diagram bertahap untuk seluruh pasangan:** pilih kondisi awal, proses, atau hasil; tombol coba/reset memudahkan perbandingan. Diagram adalah ilustrasi penjelasan, bukan eksekusi kode backend/engine.
-- **Playground untuk seluruh 131 pasangan:** setiap istilah punya demo yang bisa dicoba, dengan pilihan sisi A/B, kontrol, hasil yang terlihat, dan tombol reset.
+- **Playground untuk seluruh 203 pasangan:** setiap istilah punya demo yang bisa dicoba, dengan pilihan sisi A/B, kontrol, hasil yang terlihat, dan tombol reset.
   - **Animasi & Efek:** fade in/out, slide in/out, scale up/down, easing, rotasi, Bounce/Spring, Tween/Keyframe, serta Transition/Animation, Duration/Delay, Normal/Alternate, Cubic Bezier/Steps, Transform/Top-Left, Opacity/Visibility, Blur/Backdrop Blur, Crossfade/Morph, Ripple/Pulse, Stagger/Simultaneous, Determinate/Indeterminate Progress, Fill Forwards/Backwards, Load Animation/Scroll Reveal, Parallax/Static, dan Shake/Bounce.
   - **Komponen UI & Dropdown:** Select/Combobox dengan filter ketik, Dropdown Menu/Select, Popover/Tooltip, Accordion/Tabs, Modal/Drawer, Toast/Banner, Single/Multi Select, Context Menu/Dropdown Menu, Checkbox/Toggle Switch, dan Pagination/Infinite Scroll.
   - **Layout:** slider Padding vs Margin, bingkai gambar Fit (contain) vs Fill (cover), posisi Absolute vs Relative, Flex vs Grid dengan pengatur lebar/jumlah kartu, Fixed vs Sticky dengan scroll pratinjau, serta Width vs Max Width.
@@ -32,6 +32,10 @@ Frontend tanpa login, database, API key, atau konfigurasi layanan eksternal. Kon
 - PDF melalui **Cetak / Simpan PDF** di menu ekspor (layout cetak katalog), atau cetak halaman detail menggunakan browser.
 - Salin kode dan penamaan `camelCase`, `snake_case`, `kebab-case`, serta tautan detail.
 - **Light/Dark:** Light menjadi tampilan awal; pilihan eksplisit disimpan di browser. Teks, kontrol, kartu, dan contoh dibuat lebih besar dan kontras pada kedua tema.
+- **Modul belajar:** kuis per istilah (dengan umpan balik), halaman `/belajar` berisi jalur belajar, tantangan harian, flashcard, review jawaban salah, rekomendasi, rencana 7/30 hari, streak, dan progres per kategori.
+- **Catatan pribadi & progres lokal:** status selesai, jawaban salah, dan catatan per istilah tersimpan di localStorage dan bisa direset.
+- **Kedalaman materi:** level Dasar/Menengah/Lanjut, estimasi waktu baca, filter level, alias pencarian Bahasa Indonesia, referensi dokumentasi kategori, dan glosarium A–Z.
+- **Kategori baru:** Aksesibilitas, Git & Kolaborasi, Testing & Kualitas, Database & API, DevOps & Cloud, AI Dasar, Desain & UX, serta Arsitektur & Web (total 16 kategori, 203 pasangan).
 - Responsif, fokus keyboard, skip link, reduced motion, halaman 404, dan status kosong.
 
 ## Menjalankan
@@ -64,19 +68,18 @@ npm run test:smoke
 npm run test:learning
 npm run test:demos
 npm run test:expanded
-npm run test:catalog-extra
-npm run test:persistence
+npm run test:catalog-extra\r\nnpm run test:learning-hub\r\nnpm run test:persistence
 ```
 
-Smoke test memeriksa 131 halaman detail, metadata, pencarian typo, filter, bookmark dan tema persisten, ekspor JSON, demo, 404, tampilan 375/768/1280px, serta reduced motion. Gunakan `BASE_URL` untuk menguji alamat server lain.
+Smoke test memeriksa 203 halaman detail, metadata, pencarian typo, filter, bookmark dan tema persisten, ekspor JSON, demo, 404, tampilan 375/768/1280px, serta reduced motion. Gunakan `BASE_URL` untuk menguji alamat server lain.
 
-Learning test memeriksa seluruh 131 diagram contoh beserta hasil dan tautan terkait, light sebagai default, tema persisten, mode fokus/Esc, pembesaran teks, slider padding/margin, debounce/throttle menggunakan jam browser terkontrol, enkripsi/dekripsi pesan Unicode, reset, dan overflow kedua tema di tiga ukuran layar.
+Learning test memeriksa seluruh 203 diagram contoh beserta hasil dan tautan terkait, light sebagai default, tema persisten, mode fokus/Esc, pembesaran teks, slider padding/margin, debounce/throttle menggunakan jam browser terkontrol, enkripsi/dekripsi pesan Unicode, reset, dan overflow kedua tema di tiga ukuran layar.
 
 Demos test menjalankan perilaku khas 50 playground inti: animasi Bounce/Spring, Tween/Keyframe, rotasi, Fit/Fill, Flex/Grid, Fixed/Sticky, slider ukuran, lifecycle, hover/focus, loading state, tema, timer async/online, salinan objek, stack, filter/map, delete, transfer, HTTP, auth, encode, game arena, himpunan, relasi, akses, dan enkapsulasi.
 
 Expanded test memverifikasi 39 playground baru: Transition/Animation, Duration/Delay, Alternate, Bezier/Steps, performa Transform, Opacity/Visibility, Blur/Backdrop, Crossfade/Morph, Ripple/Pulse, Stagger, Progress, Fill Mode, Scroll Reveal, Parallax, Shake/Bounce, Select/Combobox, Dropdown Menu/Select, Popover/Tooltip, Accordion/Tabs, Modal/Drawer, Toast/Banner, Single/Multi Select, Context Menu, Checkbox/Switch, Pagination/Infinite Scroll, map/forEach, slice/splice, find/filter, some/every, useEffect/useLayoutEffect, useMemo/useCallback, let/const, `==`/`===`, rAF/setInterval, Hashing/Encryption, Web Storage, SSR/CSR, 401/403, dan PUT/PATCH.
 
-Persistence test mengubah semua kontrol katalog lalu memeriksa pemulihan filter, pencarian, urutan, list view, URL, dan posisi scroll setelah refresh; membuka detail untuk memeriksa pemulihan mode fokus, teks besar, format penamaan, dan scroll; lalu kembali ke katalog untuk memeriksa state, scroll, tautan terakhir dibaca, dan navigasi koleksi. `npm run test:all` menjalankan keenamnya berurutan bila server sudah aktif.
+Persistence test mengubah semua kontrol katalog lalu memeriksa pemulihan filter, pencarian, urutan, list view, URL, dan posisi scroll setelah refresh; membuka detail untuk memeriksa pemulihan mode fokus, teks besar, format penamaan, dan scroll; lalu kembali ke katalog untuk memeriksa state, scroll, tautan terakhir dibaca, dan navigasi koleksi. `npm run test:all` menjalankan ketujuhnya berurutan bila server sudah aktif.
 
 Catalog-extra test memverifikasi 42 pasangan batch lanjutan: setiap halaman punya playground, sisi A dan B dapat dipilih, tombol aksi demo mengubah status penjelasan pada kedua sisi, dan tidak ada error browser.
 
@@ -119,11 +122,11 @@ src/
     extra-labs.tsx       Playground 42 pasangan batch lanjutan per kelompok
     example-walkthrough.tsx Diagram input → proses → hasil A/B
     shared.tsx           Navigasi, bookmark, copy, download
-  lib/data.ts            Dataset 131 istilah, 8 kategori, dan mapping demo
-  lib/lessons.ts         131 kasus, hasil, penjelasan kode, kesalahan umum, dan relasi
+  lib/data.ts            Dataset 203 istilah, 16 kategori, dan mapping demo
+  lib/lessons.ts         203 kasus, hasil, penjelasan kode, kesalahan umum, dan relasi
   lib/client-storage.ts  Helper localStorage dan memori posisi scroll
 scripts/
-  smoke.cjs, learning.cjs, demos.cjs, expanded-demos.cjs, catalog-extra.cjs, persistence.cjs  Uji browser Playwright
+  smoke.cjs, learning.cjs, demos.cjs, expanded-demos.cjs, catalog-extra.cjs, learning-hub.cjs, persistence.cjs  Uji browser Playwright
 ```
 
 ## Menambah konten

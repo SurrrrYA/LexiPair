@@ -12,13 +12,13 @@ const base = process.env.BASE_URL || "http://localhost:3000";
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
 
     await page.goto(base);
-    assert.equal(await page.locator(".term-card").count(), 131);
-    assert.equal(await page.locator(".category-button").count(), 9);
-    assert.match(await page.locator(".hero-stats").innerText(), /131\s+pasangan istilah/);
-    assert.match(await page.locator(".hero-stats").innerText(), /8\s+kategori/);
+    assert.equal(await page.locator(".term-card").count(), 203);
+    assert.equal(await page.locator(".category-button").count(), 17);
+    assert.match(await page.locator(".hero-stats").innerText(), /203\s+pasangan istilah/);
+    assert.match(await page.locator(".hero-stats").innerText(), /16\s+kategori/);
     const paths = await page.locator(".card-main").evaluateAll(links => links.map(link => link.getAttribute("href")));
-    assert.equal(paths.length, 131);
-    assert.equal(new Set(paths).size, 131);
+    assert.equal(paths.length, 203);
+    assert.equal(new Set(paths).size, 203);
 
     const button = (name) => page.getByRole("button", { name, exact: true });
     const status = () => page.locator(".lab-status").innerText();
@@ -459,7 +459,7 @@ const base = process.env.BASE_URL || "http://localhost:3000";
       }
       assert.deepEqual(errors, [], `${slug}: browser errors`);
     }
-    console.log(`PASS: 131 routes, 8 categories; ${caseCount} new demo behaviors verified; no browser errors.`);
+    console.log(`PASS: 203 routes, 16 categories; ${caseCount} new demo behaviors verified; no browser errors.`);
   } finally {
     await browser.close();
   }

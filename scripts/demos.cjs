@@ -13,8 +13,8 @@ const base = process.env.BASE_URL || "http://localhost:3000";
 
     await page.goto(base);
     const paths = await page.locator(".card-main").evaluateAll(links => links.map(link => link.getAttribute("href")));
-    assert.equal(paths.length, 131);
-    assert.equal(new Set(paths).size, 131);
+    assert.equal(paths.length, 203);
+    assert.equal(new Set(paths).size, 203);
 
     const button = (name) => page.getByRole("button", { name, exact: true });
     const reset = async () => { await button("Reset demo").click(); };
@@ -492,7 +492,7 @@ const base = process.env.BASE_URL || "http://localhost:3000";
       }
       assert.deepEqual(errors, [], `${slug}: browser errors`);
     }
-    console.log(`PASS: ${Object.keys(cases).length} core demo behaviors verified; all 131 term pages render a playground; no browser errors.`);
+    console.log(`PASS: ${Object.keys(cases).length} core demo behaviors verified; all 203 term pages render a playground; no browser errors.`);
   } finally {
     await browser.close();
   }

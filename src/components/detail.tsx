@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Lightbulb, Maximize2, Minimize2, Share2 } from "lucide-react";
 import { categories, pairs, type Pair } from "@/lib/data";
-import { lessons } from "@/lib/lessons";
+import { getLesson } from "@/lib/lessons";
 import { readStorage, useScrollMemory, writeStorage } from "@/lib/client-storage";
 import { CopyButton, Footer, Header, SaveButton, useBookmarks } from "./shared";
 import { Playground } from "./playground";
 import { ExampleWalkthrough } from "./example-walkthrough";
+import { StudyPanel } from "./learning-widgets";
 
 type ReaderPrefs = { format: string; focus: boolean; largeText: boolean };
 const READER_KEY = "lexipair-reader-prefs";
@@ -22,7 +23,7 @@ export function Detail({ pair }: { pair: Pair }) {
   const [largeText, setLargeText] = useState(false);
   const [prefsReady, setPrefsReady] = useState(false);
   const category = categories.find(c => c.id === pair.category)!;
-  const lesson = lessons[pair.a];
+  const lesson = getLesson(pair);
   const related = lesson.related.map(name => pairs.find(p => p.a === name)).filter((p): p is Pair => !!p);
 
   useScrollMemory(`/terms/${pair.slug}`, prefsReady);
@@ -62,6 +63,7 @@ export function Detail({ pair }: { pair: Pair }) {
       {focus && <p className="focus-hint">Mode fokus aktif · Tekan Esc untuk kembali ke tampilan biasa.</p>}
       <div className="detail-heading">
         <span className={`category-tag ${category.color}`}>{category.icon} {category.name}</span>
+        <span className="level-badge">Level {pair.level} · {pair.readMinutes} menit baca</span>
         <h1>{pair.a} <span>vs.</span> {pair.b}</h1>
         <p>Dua istilah, dua peran. Pahami lewat contoh yang bisa kamu ikuti.</p>
         <div className="detail-actions">
@@ -88,6 +90,7 @@ export function Detail({ pair }: { pair: Pair }) {
       </div>
       <ExampleWalkthrough key={`example-${pair.slug}`} pair={pair} lesson={lesson}/>
       {pair.demo && <Playground key={`playground-${pair.slug}`} pair={pair}/>}
+      <StudyPanel pair={pair}/>
       <section className="mistake-callout" id="kesalahan"><BookOpen size={22}/><div><h2>Yang sering tertukar</h2><p>{lesson.mistake}</p></div></section>
       <section className="terminology">
         <div><h2>Nama yang konsisten, kode yang rapi.</h2><p>Salin istilah dalam format penamaan yang kamu gunakan.</p></div>

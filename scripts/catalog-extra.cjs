@@ -25,13 +25,13 @@ const newSlugs = [
     page.on("pageerror", error => errors.push(error.message));
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
     await page.goto(base);
-    assert.equal(await page.locator(".term-card").count(), 131);
-    assert.equal(await page.locator(".category-button").count(), 9);
-    assert.match(await page.locator(".hero-stats").innerText(), /131\s+pasangan istilah/);
-    assert.match(await page.locator(".hero-stats").innerText(), /8\s+kategori/);
+    assert.equal(await page.locator(".term-card").count(), 203);
+    assert.equal(await page.locator(".category-button").count(), 17);
+    assert.match(await page.locator(".hero-stats").innerText(), /203\s+pasangan istilah/);
+    assert.match(await page.locator(".hero-stats").innerText(), /16\s+kategori/);
     const paths = await page.locator(".card-main").evaluateAll(links => links.map(link => link.getAttribute("href")));
-    assert.equal(paths.length, 131);
-    assert.equal(new Set(paths).size, 131);
+    assert.equal(paths.length, 203);
+    assert.equal(new Set(paths).size, 203);
     for (const slug of newSlugs) assert.ok(paths.includes(`/terms/${slug}`), `missing route ${slug}`);
 
     for (const slug of newSlugs) {
@@ -52,7 +52,7 @@ const newSlugs = [
       }
       assert.deepEqual(errors, [], `${slug}: browser errors`);
     }
-    console.log(`PASS: 131 routes, 8 categories; ${newSlugs.length} new pairs have working A/B actions that change their demo status; no browser errors.`);
+    console.log(`PASS: 203 routes, 16 categories; ${newSlugs.length} new pairs have working A/B actions that change their demo status; no browser errors.`);
   } finally {
     await browser.close();
   }

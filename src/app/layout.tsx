@@ -5,6 +5,7 @@ import "./clarity.css";
 import "./labs.css";
 import "./expanded.css";
 import "./extra.css";
+import "./learning.css";
 export const metadata: Metadata = {
   title: { default: "LexiPair — Beda istilah, jadi paham.", template: "%s | LexiPair" },
   description: `Kamus visual ${pairs.length} pasangan istilah teknis UI/UX, pemrograman, animasi, jaringan, dan game dev. Pelajari perbedaannya lewat contoh kode dan demo interaktif.`,

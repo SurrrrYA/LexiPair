@@ -1,3 +1,5 @@
+import { pairs, type Pair } from "./data";
+
 export type Lesson = {
   summary: string;
   scenario: string;
@@ -1190,3 +1192,17 @@ export const lessons: Record<string, Lesson> = {
     related: ["Modal", "Popover", "Mount"],
   },
 };
+
+export function getLesson(pair: Pair): Lesson {
+  if (lessons[pair.a]) return lessons[pair.a];
+  const related = pairs.filter(item => item.category === pair.category && item.a !== pair.a).slice(0, 3).map(item => item.a);
+  return {
+    summary: `${pair.a} vs ${pair.b}: ${pair.defA} ${pair.defB}`,
+    scenario: `${pair.useA} Bandingkan dengan ${pair.useB}`,
+    input: `Konteks kategori ${pair.category}: ${pair.tags.join(", ")}.`,
+    result: [`${pair.a}: ${pair.defA}`, `${pair.b}: ${pair.defB}`],
+    explanation: [`${pair.a}: ${pair.useA}`, `${pair.b}: ${pair.useB}`],
+    mistake: `Jangan menganggap ${pair.a} sama dengan ${pair.b}; pahami konteks dan batasannya.`,
+    related,
+  };
+}

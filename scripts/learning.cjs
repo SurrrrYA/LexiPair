@@ -21,7 +21,7 @@ const base = process.env.BASE_URL || "http://localhost:3000";
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     await page.getByRole("button", { name: "Aktifkan tema terang" }).click();
     const paths = await page.locator(".card-main").evaluateAll(links => links.map(link => link.getAttribute("href")));
-    assert.equal(paths.length, 131);
+    assert.equal(paths.length, 203);
     const summaries = new Set();
     for (const path of paths) {
       await page.goto(`${base}${path}`);
@@ -43,7 +43,7 @@ const base = process.env.BASE_URL || "http://localhost:3000";
         assert.ok(paths.includes(link), `${path}: broken related link ${link}`);
       }
     }
-    assert.equal(summaries.size, 131, "Every pair needs its own summary");
+    assert.equal(summaries.size, 203, "Every pair needs its own summary");
     await page.goto(`${base}/terms/padding-vs-margin`);
     const range = page.getByRole("slider", { name: "Jarak" });
     await range.fill("36");
@@ -105,6 +105,6 @@ const base = process.env.BASE_URL || "http://localhost:3000";
       }
     }
     assert.deepEqual(errors, []);
-    console.log("PASS: all 131 worked examples, individual summaries/misconceptions, valid related links, theme defaults/persistence, spacing slider, focus/Escape/text size, real timer behavior/reset, AES-GCM Unicode round trip/randomness/reset, both themes at 375/768/1280px; no browser errors.");
+    console.log("PASS: all 203 worked examples, individual summaries/misconceptions, valid related links, theme defaults/persistence, spacing slider, focus/Escape/text size, real timer behavior/reset, AES-GCM Unicode round trip/randomness/reset, both themes at 375/768/1280px; no browser errors.");
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

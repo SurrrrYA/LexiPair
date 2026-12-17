@@ -12,9 +12,9 @@ const base = process.env.BASE_URL || "http://localhost:3000";
     await page.goto(base);
     await page.getByRole("button", { name: "Tampilan list", exact: true }).click();
     await page.getByRole("button", { name: "Tampilan grid", exact: true }).click();
-    assert.equal(await page.locator(".term-card").count(), 131);
+    assert.equal(await page.locator(".term-card").count(), 203);
     const paths = await page.locator(".card-main").evaluateAll(links => links.map(link => link.getAttribute("href")));
-    assert.equal(new Set(paths).size, 131);
+    assert.equal(new Set(paths).size, 203);
     await page.keyboard.press("Control+k");
     assert.equal(await page.getByRole("textbox", { name: "Cari pasangan istilah" }).evaluate(el => el === document.activeElement), true);
     await page.getByRole("textbox", { name: "Cari pasangan istilah" }).fill("debouce");
@@ -81,7 +81,7 @@ const base = process.env.BASE_URL || "http://localhost:3000";
     const duration = await page.locator(".demo-object").evaluate(el => getComputedStyle(el).animationDuration);
     assert.ok(parseFloat(duration) < 0.01);
     assert.deepEqual(errors, []);
-    console.log("PASS: 131 routes, metadata, fuzzy search, empty state, filters, grid/list, persistent bookmarks/theme, JSON export, naming, share, fade, FIFO/LIFO, 404, responsive widths, reduced motion; no browser errors.");
+    console.log("PASS: 203 routes, metadata, fuzzy search, empty state, filters, grid/list, persistent bookmarks/theme, JSON export, naming, share, fade, FIFO/LIFO, 404, responsive widths, reduced motion; no browser errors.");
   } finally {
     await browser.close();
   }
