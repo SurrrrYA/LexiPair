@@ -19,11 +19,17 @@ export function useBookmarks() {
 }
 export function Header({active="catalog"}:{active?:string}) {
   const [dark,setDark] = useState(false);
-  useEffect(() => { setDark(document.documentElement.dataset.theme === "dark"); },[]);
-  function theme(next:boolean) { setDark(next); document.documentElement.dataset.theme = next ? "dark":"light"; try {localStorage.setItem("lexipair-theme",next?"dark":"light");} catch {} }
+  useEffect(() => {
+    const sync=()=>setDark(document.documentElement.dataset.theme==="dark");
+    sync();
+    window.addEventListener("lexipair-theme-change",sync);
+    window.addEventListener("storage",sync);
+    return () => {window.removeEventListener("lexipair-theme-change",sync);window.removeEventListener("storage",sync);};
+  },[]);
+  function theme(next:boolean) { setDark(next); document.documentElement.dataset.theme = next ? "dark":"light"; try {localStorage.setItem("lexipair-theme",next?"dark":"light");} catch {} window.dispatchEvent(new Event("lexipair-theme-change")); }
   return <header className="header"><div className="header-inner">
     <Link href="/" className="brand" aria-label="LexiPair beranda"><span className="brand-icon">l<span>p</span></span>Lexi<span>Pair</span><span className="beta">BETA</span></Link>
-    <nav aria-label="Navigasi utama"><a href="/" className={active==="catalog"?"active":""}>Eksplorasi</a><a href="/?view=saved" className={active==="saved"?"active":""}>Koleksi saya</a><a href="/#tentang">Tentang</a></nav>
+    <nav aria-label="Navigasi utama"><a href="/?view=all" className={active==="catalog"?"active":""}>Eksplorasi</a><a href="/?view=saved" className={active==="saved"?"active":""}>Koleksi saya</a><a href="/#tentang">Tentang</a></nav>
     <div className="header-actions"><div className="theme-switch" role="group" aria-label="Tema tampilan"><button onClick={()=>theme(false)} aria-label="Aktifkan tema terang" aria-pressed={!dark}><Sun size={16}/><span>Light</span></button><button onClick={()=>theme(true)} aria-label="Aktifkan tema gelap" aria-pressed={dark}><Moon size={16}/><span>Dark</span></button></div><a className="github-link" href="https://github.com/SurrrrYA/LexiPair" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a></div>
   </div></header>;
 }

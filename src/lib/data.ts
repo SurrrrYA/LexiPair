@@ -8,11 +8,31 @@ export const categories = [
   { id: "pattern", name: "Relasi & Pola Umum", short: "Patterns", description: "Pola pengelompokan, penyaringan, dan hubungan data.", icon: "⊞", color: "teal" },
 ] as const;
 export type CategoryID = typeof categories[number]["id"];
-export type DemoType = "fade" | "slide" | "scale" | "ease" | "layout" | "sort" | "expand" | "toggle" | "queue" | "rate" | "crypto";
+export type DemoType =
+  | "fade" | "slide" | "ease" | "scale" | "layout" | "sort" | "expand" | "toggle" | "queue" | "rate" | "crypto"
+  | "bounce" | "tween" | "rotate" | "fit" | "position" | "arrangement" | "sticky" | "width"
+  | "lifecycle" | "pointer" | "loading" | "theme" | "sync" | "data" | "copy" | "client-server"
+  | "stack" | "transform" | "delete" | "transfer" | "http" | "auth" | "encode" | "online"
+  | "spawn" | "hitbox" | "physics" | "coordinates" | "collision" | "kinematics"
+  | "filters" | "sets" | "dom" | "relation" | "access" | "visibility";
 export type Pair = {
   slug: string; a: string; b: string; category: CategoryID; defA: string; defB: string;
   useA: string; useB: string; codeA: string; codeB: string; tags: string[]; discipline: string[];
-  demo?: DemoType; source: string;
+  demo: DemoType; source: string;
+};
+const demoByTerm: Record<string, DemoType> = {
+  "Fade In": "fade", "Slide In": "slide", "Ease In": "ease", "Scale Up": "scale", "Linear": "ease",
+  "Bounce": "bounce", "Tween": "tween", "Rotate Clockwise": "rotate", "Padding": "layout",
+  "Ascending": "sort", "Fit": "fit", "Absolute": "position", "Flex": "arrangement", "Fixed": "sticky",
+  "Width": "width", "Expand": "expand", "Enabled": "toggle", "Show": "toggle", "Mount": "lifecycle",
+  "Hover": "pointer", "Skeleton": "loading", "Light Mode": "theme", "Checked": "toggle", "FIFO": "queue",
+  "Sync": "sync", "Debounce": "rate", "Mutable": "data", "Shallow Copy": "copy",
+  "Client Side": "client-server", "Push": "stack", "Map": "transform", "Soft Delete": "delete",
+  "Encrypt": "crypto", "Upload": "transfer", "Request": "http", "Authentication": "auth",
+  "Encode": "encode", "Online": "online", "Spawn": "spawn", "Hitbox": "hitbox", "Static": "physics",
+  "Local Space": "coordinates", "Collision": "collision", "Velocity": "kinematics",
+  "Include": "filters", "Union": "sets", "Parent": "dom", "One to Many": "relation",
+  "Whitelist": "access", "Public": "visibility",
 };
 // Every entry includes distinct definitions, practical uses, and executable-language examples.
 type Row = [CategoryID, string, string, string, string, string, string, string, string, string, DemoType?];
@@ -77,8 +97,8 @@ const sources: Record<CategoryID, string> = {
   game: "https://docs.unity3d.com/Manual/PhysicsSection.html",
   pattern: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections",
 };
-export const pairs: Pair[] = rows.map(([category,a,b,defA,defB,useA,useB,codeA,codeB,tags,demo]) => ({
+export const pairs: Pair[] = rows.map(([category,a,b,defA,defB,useA,useB,codeA,codeB,tags]) => ({
   slug: `${a}-vs-${b}`.toLowerCase().replace(/\s+/g,"-"), a,b,category,defA,defB,useA,useB,codeA,codeB,
-  tags: tags.split(","), demo: a === "Debounce" ? "rate" : a === "Encrypt" ? "crypto" : demo, source: sources[category],
+  tags: tags.split(","), demo: demoByTerm[a], source: sources[category],
   discipline: category === "game" ? ["Game"] : ["motion","layout","state"].includes(category) ? ["Design","Frontend"] : ["Frontend","Backend"],
 }));

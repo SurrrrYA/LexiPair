@@ -5,9 +5,14 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Lightbulb, Maximize2, Minimize2, Share2 } from "lucide-react";
 import { categories, pairs, type Pair } from "@/lib/data";
 import { lessons } from "@/lib/lessons";
+import { readStorage, useScrollMemory, writeStorage } from "@/lib/client-storage";
 import { CopyButton, Footer, Header, SaveButton, useBookmarks } from "./shared";
 import { Playground } from "./playground";
 import { ExampleWalkthrough } from "./example-walkthrough";
+
+type ReaderPrefs = { format: string; focus: boolean; largeText: boolean };
+const READER_KEY = "lexipair-reader-prefs";
+const NAMING_FORMATS = ["camelCase", "snake_case", "kebab-case"];
 
 export function Detail({ pair }: { pair: Pair }) {
   const { saved, toggle } = useBookmarks();
@@ -15,10 +20,27 @@ export function Detail({ pair }: { pair: Pair }) {
   const [message, setMessage] = useState("");
   const [focus, setFocus] = useState(false);
   const [largeText, setLargeText] = useState(false);
+  const [prefsReady, setPrefsReady] = useState(false);
   const category = categories.find(c => c.id === pair.category)!;
   const lesson = lessons[pair.a];
   const related = lesson.related.map(name => pairs.find(p => p.a === name)).filter((p): p is Pair => !!p);
 
+  useScrollMemory(`/terms/${pair.slug}`, prefsReady);
+
+  useEffect(() => {
+    const stored = readStorage<Partial<ReaderPrefs>>(READER_KEY, {});
+    if (typeof stored.format === "string" && NAMING_FORMATS.includes(stored.format)) setFormat(stored.format);
+    setFocus(stored.focus === true);
+    setLargeText(stored.largeText === true);
+    setPrefsReady(true);
+  }, []);
+  useEffect(() => {
+    if (!prefsReady) return;
+    writeStorage(READER_KEY, { format, focus, largeText } satisfies ReaderPrefs);
+  }, [prefsReady, format, focus, largeText]);
+  useEffect(() => {
+    writeStorage("lexipair-last-term", { slug: pair.slug, title: `${pair.a} vs. ${pair.b}` });
+  }, [pair.slug, pair.a, pair.b]);
   useEffect(() => {
     const escape = (e: KeyboardEvent) => { if (e.key === "Escape") setFocus(false); };
     window.addEventListener("keydown", escape);

@@ -1,8 +1,16 @@
 "use client";
+import type { ComponentType } from "react";
 import { useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
-import type { Pair } from "@/lib/data";
+import type { DemoType, Pair } from "@/lib/data";
 import { EncryptionLab, RateLimitLab } from "./concept-labs";
+import { BounceSpringLab, RotateLab, TweenKeyframeLab } from "./motion-labs";
+import { FitFillLab, FlexGridLab, PositionLab, StickyFixedLab, WidthMaxLab } from "./layout-labs";
+import { LifecycleLab, LoadingLab, PointerLab, ThemeLab } from "./state-labs";
+import { ClientServerLab, CopyLab, DeleteLab, MutableImmutableLab, StackLab, SyncAsyncLab, TransformLab } from "./programming-labs";
+import { AuthLab, EncodeLab, HttpLab, OnlineLab, TransferLab } from "./network-labs";
+import { CollisionTriggerLab, HitboxHurtboxLab, KinematicsLab, LocalWorldLab, SpawnDespawnLab, StaticDynamicLab } from "./game-labs";
+import { AccessLab, IncludeExcludeLab, ParentChildLab, RelationLab, UnionIntersectionLab, VisibilityLab } from "./pattern-labs";
 
 const instructions: Record<string, string> = {
   fade: "Pilih sisi A atau B, lalu klik Putar. Amati perubahan transparansi tanpa perubahan posisi.",
@@ -30,10 +38,10 @@ function VisualPlayground({pair}:{pair:Pair}) {
   function reset(){setSide("a");setSpeed("1");setSpacing(24);setRunning(false);setIteration(v=>v+1);setQueue([1,2,3]);setRemoved(null);setClicked(false);}
   const isB=side==="b";
   const style = { "--duration": `${1.2/Number(speed)}s` } as React.CSSProperties;
-  return <section className="playground" id="playground"><div className="section-heading"><h2><span className="live-dot"/> Playground interaktif</h2><span className="section-chip">Coba langsung</span></div>
+  return <section className="playground" id="playground" data-demo={demo}><div className="section-heading"><h2><span className="live-dot"/> Playground interaktif</h2><span className="section-chip">Coba langsung</span></div>
     <p className="demo-instructions playground-instructions">{instructions[demo||""]}</p>
     <div className="playground-toolbar"><div className="segmented"><button onClick={()=>{setSide("a");setRunning(false);setClicked(false);}} aria-pressed={!isB} className={!isB?"selected":""}>{pair.a}</button><button onClick={()=>{setSide("b");setRunning(false);setClicked(false);}} aria-pressed={isB} className={isB?"selected":""}>{pair.b}</button></div>{animated&&<label className="speed">Kecepatan <select value={speed} onChange={e=>setSpeed(e.target.value)}><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label>}</div>
-    {demo==="layout"&&<label className="spacing-control">Jarak <input type="range" min="0" max="40" value={spacing} onChange={e=>setSpacing(Number(e.target.value))}/><output>{spacing} px</output></label>}
+    {demo==="layout"&&<label className="spacing-control">Jarak <input type="range" min="0" max="40" value={spacing} onChange={e=>setSpacing(Number(e.target.value))} aria-label="Jarak"/><output>{spacing} px</output></label>}
     <div className="demo-stage" style={style} key={iteration}>
       {["fade","slide","scale","ease"].includes(demo||"")&&<div className={`motion-track ${demo==="ease"?"with-track":""}`}><div className={`demo-object ${running?`animate-${demo}-${side}`:""}`} style={demo==="ease"?{animationTimingFunction:pair.a==="Linear"?isB?"ease-in-out":"linear":isB?"ease-out":"ease-in"}:{}}>✳</div>{demo==="ease"&&<div className="track-labels"><span>Mulai</span><span>Selesai</span></div>}</div>}
       {demo==="layout"&&<div className="box-model"><span className="box-label">Container</span><div className={isB?"box-margin":"box-padding"} style={isB?{margin:spacing}:{padding:spacing}}><span>Konten</span></div><span className="box-caption">{isB?`Margin: ${spacing}px di luar border`:`Padding: ${spacing}px di dalam border`}</span></div>}
@@ -47,8 +55,27 @@ function VisualPlayground({pair}:{pair:Pair}) {
   </section>;
 }
 
-export function Playground({pair}:{pair:Pair}) {
-  if (pair.demo === "rate") return <RateLimitLab/>;
-  if (pair.demo === "crypto") return <EncryptionLab/>;
-  return <VisualPlayground pair={pair}/>;
+function VisualLab({ pair }: { pair: Pair }) {
+  return <VisualPlayground pair={pair} />;
+}
+
+const labs: Record<DemoType, ComponentType<{ pair: Pair }>> = {
+  fade: VisualLab, slide: VisualLab, ease: VisualLab, scale: VisualLab,
+  layout: VisualLab, sort: VisualLab, expand: VisualLab, toggle: VisualLab, queue: VisualLab,
+  rate: RateLimitLab, crypto: EncryptionLab,
+  bounce: BounceSpringLab, tween: TweenKeyframeLab, rotate: RotateLab,
+  fit: FitFillLab, position: PositionLab, arrangement: FlexGridLab, sticky: StickyFixedLab, width: WidthMaxLab,
+  lifecycle: LifecycleLab, pointer: PointerLab, loading: LoadingLab, theme: ThemeLab,
+  sync: SyncAsyncLab, data: MutableImmutableLab, copy: CopyLab, "client-server": ClientServerLab,
+  stack: StackLab, transform: TransformLab, delete: DeleteLab,
+  transfer: TransferLab, http: HttpLab, auth: AuthLab, encode: EncodeLab, online: OnlineLab,
+  spawn: SpawnDespawnLab, hitbox: HitboxHurtboxLab, physics: StaticDynamicLab, coordinates: LocalWorldLab,
+  collision: CollisionTriggerLab, kinematics: KinematicsLab,
+  filters: IncludeExcludeLab, sets: UnionIntersectionLab, dom: ParentChildLab, relation: RelationLab,
+  access: AccessLab, visibility: VisibilityLab,
+};
+
+export function Playground({ pair }: { pair: Pair }) {
+  const Lab = labs[pair.demo];
+  return <Lab pair={pair} />;
 }
