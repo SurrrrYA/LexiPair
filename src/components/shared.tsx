@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Bookmark, Check, Moon, Sun } from "lucide-react";
 import { categories, pairs, type Pair } from "@/lib/data";
+import { readLearning } from "@/lib/learning";
 export function useBookmarks() {
   const [saved, setSaved] = useState<string[]>([]);
   useEffect(() => {
@@ -44,7 +45,8 @@ export function CopyButton({text,label="Salin"}:{text:string;label?:string}) {
   return <button className="copy-button" onClick={async()=>{try {await navigator.clipboard.writeText(text);setStatus("Tersalin");}catch{setStatus("Gagal menyalin");}}}>{status==="Tersalin"&&<Check size={13}/>}<span aria-live="polite">{status||label}</span></button>;
 }
 export function download(items:Pair[],format:"md"|"json") {
-  const content = format==="json" ? JSON.stringify(items,null,2) : `# LexiPair — Cheatsheet\n\n${items.map(p=>`## ${p.a} vs. ${p.b}\n\n### ${p.a}\n${p.defA}\n\n**Kapan dipakai:** ${p.useA}\n\n\`\`\`\n${p.codeA}\n\`\`\`\n\n### ${p.b}\n${p.defB}\n\n**Kapan dipakai:** ${p.useB}\n\n\`\`\`\n${p.codeB}\n\`\`\`\n\nReferensi: ${p.source}\n`).join("\n---\n\n")}`;
+  const notes=readLearning().notes;
+  const content = format==="json" ? JSON.stringify(items,null,2) : `# LexiPair — Cheatsheet\n\n${items.map(p=>`## ${p.a} vs. ${p.b}\n\n### ${p.a}\n${p.defA}\n\n**Kapan dipakai:** ${p.useA}\n\n\`\`\`\n${p.codeA}\n\`\`\`\n\n### ${p.b}\n${p.defB}\n\n**Kapan dipakai:** ${p.useB}\n\n\`\`\`\n${p.codeB}\n\`\`\`\n\nReferensi: ${p.source}\n${notes[p.slug] ? `\n**Catatan pribadi:** ${notes[p.slug]}\n` : ""}`).join("\n---\n\n")}`;
   const url=URL.createObjectURL(new Blob([content],{type:format==="json"?"application/json;charset=utf-8":"text/markdown;charset=utf-8"}));
   const a=document.createElement("a");a.href=url;a.download=`lexipair-cheatsheet.${format}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }

@@ -8,10 +8,11 @@ export async function generateMetadata({ params }: { params: Promise<{slug:strin
   if (!pair) return {};
   const title = `${pair.a} vs. ${pair.b}`;
   const description = `${pair.defA} ${pair.defB}`;
-  return {title, description, openGraph: {title: `${title} | LexiPair`, description, type: "article"}};
+  return {title, description, alternates: {canonical: `/terms/${slug}`}, openGraph: {title: `${title} | LexiPair`, description, type: "article"}};
 }
 export default async function TermPage({params}: {params: Promise<{slug:string}>}) {
   const {slug} = await params; const pair = pairs.find(p => p.slug === slug);
   if (!pair) notFound();
-  return <Detail pair={pair}/>;
+  const jsonLd = {"@context":"https://schema.org","@type":"DefinedTermSet","name":`${pair.a} vs ${pair.b} — LexiPair`,"description":`${pair.defA} ${pair.defB}`,"inDefinedTermSet":{"@type":"DefinedTermSet","name":"LexiPair"},"hasDefinedTerm":[{"@type":"DefinedTerm","name":pair.a,"description":pair.defA},{"@type":"DefinedTerm","name":pair.b,"description":pair.defB}]};
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/><Detail pair={pair}/></>;
 }

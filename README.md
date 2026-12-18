@@ -32,8 +32,10 @@ Frontend tanpa login, database, API key, atau konfigurasi layanan eksternal. Kon
 - PDF melalui **Cetak / Simpan PDF** di menu ekspor (layout cetak katalog), atau cetak halaman detail menggunakan browser.
 - Salin kode dan penamaan `camelCase`, `snake_case`, `kebab-case`, serta tautan detail.
 - **Light/Dark:** Light menjadi tampilan awal; pilihan eksplisit disimpan di browser. Teks, kontrol, kartu, dan contoh dibuat lebih besar dan kontras pada kedua tema.
-- **Modul belajar:** kuis per istilah (dengan umpan balik), halaman `/belajar` berisi jalur belajar, tantangan harian, flashcard, review jawaban salah, rekomendasi, rencana 7/30 hari, streak, dan progres per kategori.
-- **Catatan pribadi & progres lokal:** status selesai, jawaban salah, dan catatan per istilah tersimpan di localStorage dan bisa direset.
+- **Modul belajar:** kuis per istilah (dengan umpan balik), halaman `/belajar` berisi jalur belajar terurut (Dasar → Menengah → Lanjut), tantangan harian, ujian acak 5 soal per kategori, flashcard dengan **spaced repetition** (jadwal ulang 1/3/7/14/30 hari), review jawaban salah, rekomendasi, rencana 7/30 hari, target harian, dan streak berbasis aktivitas.
+- **Catatan pribadi & progres lokal:** status selesai, jadwal flashcard, jawaban salah, dan catatan per istilah tersimpan di localStorage; tersedia **ekspor/impor JSON**, konfirmasi reset, dan catatan pribadi ikut masuk ekspor cheatsheet Markdown.
+- **SEO & metadata:** `sitemap.xml` (203 istilah + beranda + `/belajar`), `robots.txt`, canonical URL, OpenGraph/Twitter, dan JSON-LD `DefinedTermSet` per pasangan.
+- **Tema biru cerah:** light mode default dengan latar bersih dan aksen biru terang; dark mode memakai aksen biru muda yang nyaman dibaca.
 - **Kedalaman materi:** level Dasar/Menengah/Lanjut, estimasi waktu baca, filter level, alias pencarian Bahasa Indonesia, referensi dokumentasi kategori, dan glosarium A–Z.
 - **Kategori baru:** Aksesibilitas, Git & Kolaborasi, Testing & Kualitas, Database & API, DevOps & Cloud, AI Dasar, Desain & UX, serta Arsitektur & Web (total 16 kategori, 203 pasangan).
 - Responsif, fokus keyboard, skip link, reduced motion, halaman 404, dan status kosong.

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Pair } from "@/lib/data";
+import { categories, pairs } from "@/lib/data";
 import { markQuiz, readLearning, saveNote } from "@/lib/learning";
 import { LabShell, LabStatus } from "./lab-ui";
 
@@ -118,8 +119,7 @@ export function StudyPanel({ pair }: { pair: Pair }) {
   }
 
   return (
-    <section className="study-panel" aria-labelledby="study-title">
-      <div className="study-head">
+    <section className="study-panel" aria-labelledby="study-title">      <div className="study-head">
         <div>
           <span className="eyebrow">MODUL BELAJAR</span>
           <h2 id="study-title">Cek pemahamanmu</h2>
@@ -136,5 +136,69 @@ export function StudyPanel({ pair }: { pair: Pair }) {
         </div>
       </div>
     </section>
+  );
+}
+
+export function ExamBox() {
+  const [category, setCategory] = useState("all");
+  const [questions, setQuestions] = useState<Pair[]>([]);
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<"a" | "b" | null>(null);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  function start() {
+    const pool = pairs.filter(pair => category === "all" || pair.category === category);
+    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+    setQuestions(shuffled); setIndex(0); setPicked(null); setScore(0); setFinished(false);
+  }
+  const question = questions[index];
+  const target: "a" | "b" = index % 2 === 0 ? "a" : "b";
+  function choose(side: "a" | "b") {
+    if (picked || !question) return;
+    const ok = side === target;
+    setPicked(side);
+    if (ok) setScore(value => value + 1);
+    markQuiz(question.slug, ok);
+  }
+  function next() {
+    if (index + 1 >= questions.length) setFinished(true);
+    else { setIndex(value => value + 1); setPicked(null); }
+  }
+
+  return (
+    <div className="exam-box">
+      <div className="exam-controls">
+        <label>Kategori ujian
+          <select aria-label="Kategori ujian" value={category} onChange={e => setCategory(e.target.value)}>
+            <option value="all">Semua kategori</option>
+            {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
+          </select>
+        </label>
+        <button type="button" className="primary-button" onClick={start}>{questions.length ? "Ulangi ujian" : "Mulai ujian"}</button>
+      </div>
+      {!questions.length && <p className="quiz-feedback">Ujian berisi 5 soal acak. Setiap jawaban benar menandai istilah selesai di progres belajarmu.</p>}
+      {question && !finished && (
+        <div className="quiz-box">
+          <p className="quiz-prompt">SOAL {index + 1} DARI {questions.length} · SKOR {score}</p>
+          <blockquote className="quiz-statement">{target === "a" ? question.defA : question.defB}</blockquote>
+          <div className="quiz-options">
+            {(["a", "b"] as const).map(side => (
+              <button key={side} type="button" className={`quiz-option ${picked === side ? (side === target ? "is-correct" : "is-wrong") : ""}`} aria-label={`Jawab ${side === "a" ? question.a : question.b}`} onClick={() => choose(side)}>{side === "a" ? question.a : question.b}</button>
+            ))}
+          </div>
+          {picked && <p className={`quiz-feedback ${picked === target ? "is-good" : "is-bad"}`} role="status">{picked === target ? "Benar! " : `Belum tepat. Jawaban: ${target === "a" ? question.a : question.b}. `}{target === "a" ? question.useA : question.useB}</p>}
+          {picked && <button type="button" className="secondary-button compact" onClick={next}>{index + 1 >= questions.length ? "Lihat skor" : "Soal berikutnya →"}</button>}
+        </div>
+      )}
+      {finished && (
+        <div className="quiz-box">
+          <p className="quiz-prompt">UJIAN SELESAI</p>
+          <h3>Skor {score} / {questions.length}</h3>
+          <p className="quiz-feedback">Jawaban salah sudah masuk daftar review dan akan muncul lagi di flashcard.</p>
+          <button type="button" className="primary-button compact" onClick={start}>Ulangi ujian</button>
+        </div>
+      )}
+    </div>
   );
 }

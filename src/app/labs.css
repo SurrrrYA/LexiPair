@@ -149,8 +149,8 @@
 .theme-preview-bar i { font-style: normal; font-size: 17px; }
 .theme-preview strong { font-size: 18px; }
 .theme-preview p { margin: 0; font-size: 12px; line-height: 1.8; opacity: .75; }
-.theme-preview-button { align-self: flex-start; margin-top: 6px; padding: 8px 13px; border-radius: 7px; font-size: 11px; font-weight: 600; background: #6745d1; color: #fff; }
-.theme-preview-dark .theme-preview-button { background: #c1abff; color: #20182f; }
+.theme-preview-button { align-self: flex-start; margin-top: 6px; padding: 8px 13px; border-radius: 7px; font-size: 11px; font-weight: 600; background: #0b72d6; color: #fff; }
+.theme-preview-dark .theme-preview-button { background: #7cc8ff; color: #0d2033; }
 
 /* Programming */
 .sync-stage { align-items: stretch; padding: 24px 28px; }

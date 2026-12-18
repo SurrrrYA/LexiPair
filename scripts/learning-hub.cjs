@@ -1,5 +1,6 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+const { readFile } = require("node:fs/promises");
 const base = process.env.BASE_URL || "http://localhost:3000";
 
 (async () => {
@@ -7,10 +8,20 @@ const base = process.env.BASE_URL || "http://localhost:3000";
   try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 950 } });
     const page = await context.newPage();
+    page.on("dialog", dialog => dialog.accept());
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
 
+    await page.goto(base);
+    assert.equal((await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim())).toLowerCase(), "#0b72d6");
+    const sitemapRes = await context.request.get(`${base}/sitemap.xml`);
+    assert.equal(sitemapRes.status(), 200);
+    assert.match(await sitemapRes.text(), /\/terms\/gap-vs-margin/);
+    assert.equal((await context.request.get(`${base}/robots.txt`)).status(), 200);
+    await page.goto(`${base}/terms/gap-vs-margin`);
+    assert.equal(await page.locator('script[type="application/ld+json"]').count(), 1);
+    assert.equal(await page.locator('link[rel="canonical"]').count(), 1);
     await page.goto(base);
     assert.equal(await page.locator(".term-card").count(), 203);
     assert.equal(await page.locator(".category-button").count(), 17);
@@ -71,6 +82,12 @@ const base = process.env.BASE_URL || "http://localhost:3000";
     assert.equal(await page.locator(".path-card").count(), 6);
     await page.locator(".flashcard").getByRole("button", { name: "Tampilkan jawaban" }).click();
     await page.locator(".flashcard").getByRole("button", { name: "Benar ✓" }).click();
+    const srsIntervals = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("lexipair-learning-v1") || "{}").srs || {}).map(card => card.interval));
+    assert.ok(srsIntervals.includes(1), "flashcard benar harus dijadwalkan ulang");
+    await page.getByLabel("Kategori ujian").selectOption("git");
+    await page.getByRole("button", { name: "Mulai ujian" }).click();
+    await page.locator(".exam-box .quiz-option").first().click();
+    await page.locator(".exam-box .quiz-feedback").waitFor();
     await page.locator(".glossary-group a").first().waitFor();
     assert.equal(await page.locator(".glossary-group a").count(), 203);
     await page.getByRole("searchbox", { name: "Cari di glosarium" }).fill("gulir tak terbatas");
@@ -78,6 +95,15 @@ const base = process.env.BASE_URL || "http://localhost:3000";
     await page.getByRole("searchbox", { name: "Cari di glosarium" }).fill("");
     assert.equal(await page.locator(".glossary-group a").count(), 203);
     assert.ok(await page.locator(".learn-card .quiz-box").count() >= 1);
+    const downloading = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Ekspor progres" }).click();
+    const exportedFile = await downloading;
+    const exported = JSON.parse(await readFile(await exportedFile.path(), "utf8"));
+    assert.ok(Array.isArray(exported.done) && exported.notes["gap-vs-margin"]);
+    const imported = { done: ["gap-vs-margin"], wrong: [], notes: { "gap-vs-margin": "Catatan impor" }, srs: {}, activity: {}, lastDay: "", streak: 0 };
+    await page.locator('input[aria-label="Impor file progres"]').setInputFiles({ name: "progres.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(imported)) });
+    await page.waitForFunction(() => document.querySelector(".learn-summary")?.textContent?.includes("1 / 203"));
+    assert.match(await page.locator(".learn-reset").innerText(), /berhasil diimpor/);
     await page.getByRole("button", { name: "Reset progres belajar" }).click();
     await page.waitForFunction(() => document.querySelector(".learn-summary")?.textContent?.includes("0 / 203"));
     await page.reload();
